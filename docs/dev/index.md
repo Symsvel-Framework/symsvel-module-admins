@@ -406,3 +406,7 @@ Le profil BO utilise `PasswordFeedback` de l'hôte, avec les cinq critères réa
 ## Diagnostics d'invitation BO (24/11/2026)
 
 Les conflits métier attendus utilisent `InvitationConflict` (DomainException spécialisée) et des codes publics stables : `admin_email_exists`, `admin_invitation_pending`, `admin_role_missing`, `admin_invitation_not_pending` (409). La résolution de la langue est isolée : `admin_language_unavailable` (409) ou `admin_language_invalid` (400). Le BO utilise `ApiError.code` et `invitationErrorMessage` avec les dictionnaires FR/EN et le fallback de Languages. Les ACL restent contrôlées avant les recherches ; les réponses n'exposent ni exceptions brutes, ni identifiants, ni données privées. Une invitation préexistante n'est ni recréée ni automatiquement renvoyée. La contrainte unique de l'adresse protège également les créations concurrentes. Les erreurs inattendues et celles des API publiques ne sont pas modifiées. Tests d'intégration : doublons actifs et en attente, rôle absent, langue indisponible, renvoi impossible, absence de nouveaux jetons/messages ; test des messages BO et fallback. CI et CT requis.
+
+## English interface fallback (2026-11-29)
+
+Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides keep their existing priority. No account preference, API error code, permission or database value changes. The module presentation tests cover unsupported locales; local CT is required.

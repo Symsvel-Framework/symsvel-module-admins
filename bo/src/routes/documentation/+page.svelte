@@ -22,7 +22,7 @@
   let loading = $state(true);
   let pageLoading = $state(false);
   let error = $state('');
-  const locale = $derived($uiLanguage ?? 'fr');
+  const locale = $derived($uiLanguage ?? (typeof navigator === 'undefined' ? 'en' : navigator.language));
   const t = $derived(documentationCopy(locale));
   const blocks = $derived(content ? markdownBlocks(content.markdown) : []);
 

@@ -30,7 +30,7 @@ const fallback = {
 };
 export type DocumentationCopy = typeof fallback.fr;
 export function documentationCopy(locale: string | null): DocumentationCopy {
-  const source = locale?.toLowerCase().startsWith('en') ? fallback.en : fallback.fr;
+  const source = locale?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? fallback.fr : fallback.en;
   return Object.fromEntries(Object.entries(source).map(([key, value]) =>
     [key, generatedTranslation(locale, 'bo.admins.documentation.' + key) ?? value])) as DocumentationCopy;
 }

@@ -95,7 +95,7 @@ const labels = {
 };
 export type AdminProfileCopy = typeof labels.fr;
 export function adminProfileCopy(locale: string | null): AdminProfileCopy {
-  const source = locale?.toLowerCase().startsWith('en') ? labels.en : labels.fr;
+  const source = locale?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? labels.fr : labels.en;
   return Object.fromEntries(Object.entries(source).map(([key, value]) =>
     [key, generatedTranslation(locale, 'bo.admins.profile.' + key) ?? value])) as AdminProfileCopy;
 }

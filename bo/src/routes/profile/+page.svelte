@@ -35,7 +35,7 @@
   let saving = $state(false);
   let error = $state('');
   let notice = $state('');
-  const locale = $derived($uiLanguage ?? 'fr');
+  const locale = $derived($uiLanguage ?? (typeof navigator === 'undefined' ? 'en' : navigator.language));
   const t = $derived(adminProfileCopy(locale));
   const passwordPolicy = $derived(passwordStrength(newPassword));
   const options = $derived(languages.map((item) => ({
