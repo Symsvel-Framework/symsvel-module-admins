@@ -1,16 +1,10 @@
 # Admins
 
-## Fixtures temporaires du crash-test d'intégration
+## Scopes et routes natives (26/11/2026)
 
-Ce module déclare les scopes `back`, `bo`, `app` et `front` pour le crash-test global `symsvel create-project --components=all --dev`.
+Back et BO uniquement. Les interfaces administrateur sont exclusivement dans le BO.
 
-- Symfony : `GET /api/admins/ping` doit retourner `{"module":"admins","status":"ok"}` sans données métier ni authentification propre au controller.
-- SvelteKit : chaque interface fournit `src/routes/admins/+page.svelte`, affichant `Page admins`. Le synchroniseur copie la source sous `src/lib/modules/admins/routes/` et crée le relais `src/routes/admins/+page.svelte`.
-- Le code métier et ses contrôles d'accès existants restent inchangés.
-
-Ces pages et endpoints sont des sondes d'intégration, pas des interfaces métier définitives. **Limitation provisoire :** les trois scopes Svelte sont déclarés obligatoires par le manifeste ; cette fixture vise uniquement une installation avec tous les composants, pas les installations partielles.
-
-Validation requise : tests automatisés, CI verte, puis crash-test XT (endpoints HTTP et affichage réel des pages BO/App/Front). La présence des fichiers seule ne suffit pas.
+Les anciennes pages de sondage `Page admins` dans App et Front ont été retirées. Tooling retire automatiquement leurs relais et sources générés à la prochaine synchronisation, si leurs empreintes sont intactes. Les endpoints PHP de ping et les contrôles métier restent inchangés.
 
 ## Expérimentation migrations Schema (10/11/2026)
 
@@ -412,3 +406,7 @@ Le profil BO utilise `PasswordFeedback` de l'hôte, avec les cinq critères réa
 ## Diagnostics d'invitation BO (24/11/2026)
 
 Les conflits métier attendus utilisent `InvitationConflict` (DomainException spécialisée) et des codes publics stables : `admin_email_exists`, `admin_invitation_pending`, `admin_role_missing`, `admin_invitation_not_pending` (409). La résolution de la langue est isolée : `admin_language_unavailable` (409) ou `admin_language_invalid` (400). Le BO utilise `ApiError.code` et `invitationErrorMessage` avec les dictionnaires FR/EN et le fallback de Languages. Les ACL restent contrôlées avant les recherches ; les réponses n'exposent ni exceptions brutes, ni identifiants, ni données privées. Une invitation préexistante n'est ni recréée ni automatiquement renvoyée. La contrainte unique de l'adresse protège également les créations concurrentes. Les erreurs inattendues et celles des API publiques ne sont pas modifiées. Tests d'intégration : doublons actifs et en attente, rôle absent, langue indisponible, renvoi impossible, absence de nouveaux jetons/messages ; test des messages BO et fallback. CI et CT requis.
+
+## English interface fallback (2026-11-29)
+
+Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides keep their existing priority. No account preference, API error code, permission or database value changes. The module presentation tests cover unsupported locales; local CT is required.

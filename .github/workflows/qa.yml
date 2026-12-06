@@ -1,5 +1,16 @@
 name: QA
-on: [push, pull_request]
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -76,6 +87,7 @@ jobs:
           done
           cp bo/tests/documentation.test.ts assembled-bo/tests/admins-documentation.test.ts
           cp bo/tests/invitation-errors.test.ts assembled-bo/tests/admins-invitation-errors.test.ts
+          cp bo/tests/profile.e2e.ts assembled-bo/src/routes/profile.e2e.ts
           cat > assembled-bo/src/routes/admins/+page.svelte <<'ROUTE'
           <script lang="ts">
             import ModulePage from '#lib/modules/admins/routes/admins/+page.svelte';
@@ -99,3 +111,4 @@ jobs:
           npm run build
           npx playwright install --with-deps chromium
           npm run test:unit -- --run
+          npx playwright test src/routes/profile.e2e.ts
