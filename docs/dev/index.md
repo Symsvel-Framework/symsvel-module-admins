@@ -422,3 +422,9 @@ EN: Admins lists, profile cards and documentation viewer use native panels and c
 FR : Les formulaires de gestion et de profil administrateur utilisent `bo-form`, `bo-label`, `bo-control` et `bo-field-hint` ; les écrans de documentation et de vérification ne changent pas. Les styles génériques sont fournis par le BO `dev`. API, validation métier et traductions FR/EN inchangées.
 
 EN: Administrator management and profile forms use `bo-form`, `bo-label`, `bo-control` and `bo-field-hint`; documentation and verification screens are unchanged. The generic styles are supplied by the BO `dev` host. APIs, business validation and FR/EN dictionaries are unchanged.
+
+## Design System BO — hiérarchie des pages / page hierarchy (29/12/2026)
+
+FR : Les pages BO utilisent `bo-page`, `bo-page-heading`, `bo-page-title` et `bo-page-description` du BO natif. La documentation utilise la variante large ; le profil utilise la largeur standard. L’écran public de confirmation d’e-mail et le rendu des articles de documentation ne changent pas. Mettre à jour le BO `dev` avant la synchronisation du module. Aucun changement de chaînes FR/EN, d’API ou d’ACL. CT visuel clair/sombre et responsive requis.
+
+EN: BO pages use native BO `bo-page`, `bo-page-heading`, `bo-page-title` and `bo-page-description`. Documentation uses the wide variant; profile uses the standard width. The public email confirmation screen and rendered documentation articles are unchanged. Update the BO `dev` host before synchronizing the module. No FR/EN copy, API or ACL changes. Light/dark and responsive visual crash tests are required.

@@ -84,9 +84,9 @@
 {/snippet}
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<section class="docs-page bo-stack bo-u-gap-4">
+<section class="docs-page bo-page bo-page-wide bo-stack bo-u-gap-4">
   <header class="docs-head bo-cluster bo-u-between bo-u-gap-5">
-    <div><h1>{t.title}</h1><p>{t.intro}</p></div>
+    <div class="bo-page-heading"><h1 class="bo-page-title">{t.title}</h1><p class="bo-page-description">{t.intro}</p></div>
     <Button type="button" variant="secondary" onclick={load} disabled={loading}>{t.refresh}</Button>
   </header>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
@@ -138,9 +138,6 @@
 </section>
 
 <style>
-  .docs-page { max-width: 1440px; margin: 0 auto; }
-  .docs-head h1 { margin: 0; }
-  .docs-head p { color: var(--bo-muted); }
   .docs-layout { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); gap: var(--bo-space-4); }
   .docs-menu { max-height: 75vh; overflow: auto; }
   .docs-menu h2 { font-size: var(--bo-font-size-xs); text-transform: uppercase; letter-spacing: .08em; margin: var(--bo-space-5) var(--bo-space-1) var(--bo-space-2); color: var(--bo-muted); }
