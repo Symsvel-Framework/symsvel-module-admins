@@ -10,7 +10,14 @@ describe('Admins native BO design system', () => {
       const source = readFileSync(new URL('./routes/' + route + '/+page.svelte', import.meta.url), 'utf8');
       expect(source).toContain('bo-panel');
       expect(source).toContain('bo-stack');
-      expect(source.split('<style>')[1]).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+      const styles = source.split('<style>')[1];
+      expect(styles).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+      if (route !== 'documentation') {
+        expect(source).toContain('bo-form');
+        expect(source).toContain('bo-label');
+        expect(source).toMatch(/<input\s+class="bo-control"/);
+        expect(styles).not.toContain('var(--bo-control-height)');
+      }
     });
   }
 });
