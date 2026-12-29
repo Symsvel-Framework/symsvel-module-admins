@@ -158,7 +158,7 @@
 </script>
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<section class="profile-page">
+<section class="profile-page bo-stack bo-u-gap-4">
   <header>
     <h1>{t.title}</h1>
     <p>{t.intro}</p>
@@ -167,15 +167,15 @@
   {#if notice}<Alert kind="success">{notice}</Alert>{/if}
   {#if loading}<p role="status">{t.loading}</p>{/if}
   {#if profile}
-    <div class="profile-grid">
-    <section class="profile-card" data-profile-details>
-      <dl>
+    <div class="profile-grid bo-grid bo-u-gap-5 bo-u-start">
+    <section class="profile-card bo-panel bo-stack bo-u-gap-5" data-profile-details>
+      <dl class="bo-stack bo-u-gap-3">
         <div><dt>{t.email}</dt><dd>{profile.email}</dd></div>
         <div><dt>{t.role}</dt><dd>{profile.role_code}</dd></div>
         <div><dt>{t.verification}</dt><dd>{profile.email_verified ? t.verified : t.unverified}</dd></div>
       </dl>
       {#if languages.length > 1}
-      <form data-profile-language onsubmit={save}>
+      <form class="bo-stack bo-u-gap-3" data-profile-language onsubmit={save}>
         <p class="field-label">{t.language}</p>
         <Dropdown value={selected} {options} label={t.language}
           disabled={saving || languages.length < 2} onChange={(value) => { selected = value; }} />
@@ -186,7 +186,7 @@
       {/if}
 
       <div class="profile-separator"></div>
-      <form onsubmit={changeEmail}>
+      <form class="bo-stack bo-u-gap-3" onsubmit={changeEmail}>
         <h2>{t.emailChangeTitle}</h2>
         {#if emailError}<Alert kind="error">{emailError}</Alert>{/if}
         {#if emailNotice}<Alert kind="success">{emailNotice}</Alert>{/if}
@@ -202,8 +202,8 @@
         </Button>
       </form>
     </section>
-    <section class="profile-card" data-profile-password>
-      <form onsubmit={changePassword} autocomplete="off">
+    <section class="profile-card bo-panel bo-stack bo-u-gap-5" data-profile-password>
+      <form class="bo-stack bo-u-gap-3" onsubmit={changePassword} autocomplete="off">
         <h2>{t.passwordTitle}</h2>
         {#if passwordError}<Alert kind="error">{passwordError}</Alert>{/if}
         {#if passwordNotice}<Alert kind="success">{passwordNotice}</Alert>{/if}
@@ -229,21 +229,18 @@
 </section>
 
 <style>
-  .profile-page { max-width: 1160px; display: grid; gap: 18px; margin: auto; color: var(--bo-text); }
+  .profile-page { max-width: 1160px; margin: auto; color: var(--bo-text); }
   .profile-page h1 { margin: 0; }
   .profile-page header p, .profile-note { color: var(--bo-muted); }
-  .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
-  .profile-card { min-width: 0; background: var(--bo-surface); border: 1px solid var(--bo-border); border-radius: 14px; padding: 24px; display: grid; gap: 22px; }
-  dl { display: grid; gap: 12px; margin: 0; }
-  dl div { display: grid; gap: 5px; }
-  dt, .field-label { color: var(--bo-muted); font-weight: 650; }
+  .profile-grid { --bo-grid-min: 320px; }
+  dl { margin: 0; }
+  dl div { display: grid; gap: var(--bo-space-1-25); }
+  dt, .field-label { color: var(--bo-muted); font-weight: var(--bo-font-weight-action); }
   dd { margin: 0; overflow-wrap: anywhere; }
-  form { display: grid; gap: 12px; justify-items: stretch; }
-  form h2 { font-size: 1.05rem; margin: 0 0 4px; }
-  form label { font-weight: 650; }
-  form input { width: 100%; box-sizing: border-box; padding: 11px 13px;
-    border-radius: 8px; border: 1px solid var(--bo-border); background: var(--bo-surface-muted);
-    color: var(--bo-text); font: inherit; }
+  form h2 { font-size: var(--bo-font-size-base); margin: 0 0 var(--bo-space-1); }
+  form label { font-weight: var(--bo-font-weight-action); }
+  form input { width: 100%; padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
+  form input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
   .profile-separator { border-top: 1px solid var(--bo-border); }
-  .profile-note { margin: 0; font-size: 0.9rem; }
+  .profile-note { margin: 0; font-size: var(--bo-font-size-account); }
 </style>
