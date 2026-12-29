@@ -293,9 +293,9 @@
 </script>
 
 <svelte:head><title>{t.accounts} | {$brandName} BO</title></svelte:head>
-<div class="admins-page bo-stack bo-u-gap-5">
+<div class="admins-page bo-page bo-stack bo-u-gap-5">
   <header class="page-heading bo-cluster bo-u-between bo-u-gap-3">
-    <div><h1>{t.accounts}</h1><p>{t.intro}</p></div>
+    <div class="bo-page-heading"><h1 class="bo-page-title">{t.accounts}</h1><p class="bo-page-description">{t.intro}</p></div>
     <Button type="button" onclick={openInvite}>{t.heading}</Button>
   </header>
 
@@ -415,9 +415,6 @@
 </div>
 
 <style>
-  .admins-page { max-width: 1200px; margin: auto; }
-  .page-heading h1 { margin: 0; }
-  .page-heading p { color: var(--bo-muted); }
   .tabs { border-bottom: 1px solid var(--bo-border); }
   .tabs button { padding: var(--bo-space-3); border: 0; border-bottom: 3px solid transparent;
     background: transparent; font: inherit; cursor: pointer; color: var(--bo-muted); }

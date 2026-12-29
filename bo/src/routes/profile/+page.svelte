@@ -158,10 +158,10 @@
 </script>
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<section class="profile-page bo-stack bo-u-gap-4">
-  <header>
-    <h1>{t.title}</h1>
-    <p>{t.intro}</p>
+<section class="profile-page bo-page bo-stack bo-u-gap-4">
+  <header class="bo-page-heading">
+    <h1 class="bo-page-title">{t.title}</h1>
+    <p class="bo-page-description">{t.intro}</p>
   </header>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
   {#if notice}<Alert kind="success">{notice}</Alert>{/if}
@@ -187,7 +187,7 @@
 
       <div class="profile-separator"></div>
       <form class="bo-form bo-u-gap-3" onsubmit={changeEmail}>
-        <h2>{t.emailChangeTitle}</h2>
+        <h2 class="bo-section-title bo-u-mb-1">{t.emailChangeTitle}</h2>
         {#if emailError}<Alert kind="error">{emailError}</Alert>{/if}
         {#if emailNotice}<Alert kind="success">{emailNotice}</Alert>{/if}
         <label class="bo-label" for="admin-email-new">{t.newEmail}</label>
@@ -204,7 +204,7 @@
     </section>
     <section class="profile-card bo-panel bo-stack bo-u-gap-5" data-profile-password>
       <form class="bo-form bo-u-gap-3" onsubmit={changePassword} autocomplete="off">
-        <h2>{t.passwordTitle}</h2>
+        <h2 class="bo-section-title bo-u-mb-1">{t.passwordTitle}</h2>
         {#if passwordError}<Alert kind="error">{passwordError}</Alert>{/if}
         {#if passwordNotice}<Alert kind="success">{passwordNotice}</Alert>{/if}
         <label class="bo-label" for="admin-password-current">{t.currentPassword}</label>
@@ -229,15 +229,12 @@
 </section>
 
 <style>
-  .profile-page { max-width: 1160px; margin: auto; color: var(--bo-text); }
-  .profile-page h1 { margin: 0; }
-  .profile-page header p, .profile-note { color: var(--bo-muted); }
+  .profile-note { color: var(--bo-muted); }
   .profile-grid { --bo-grid-min: 320px; }
   dl { margin: 0; }
   dl div { display: grid; gap: var(--bo-space-1-25); }
   dt, .field-label { color: var(--bo-muted); font-weight: var(--bo-font-weight-action); }
   dd { margin: 0; overflow-wrap: anywhere; }
-  form h2 { font-size: var(--bo-font-size-base); margin: 0 0 var(--bo-space-1); }
   .profile-separator { border-top: 1px solid var(--bo-border); }
   .profile-note { margin: 0; font-size: var(--bo-font-size-account); }
 </style>
