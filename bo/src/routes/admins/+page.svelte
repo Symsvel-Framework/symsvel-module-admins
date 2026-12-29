@@ -357,20 +357,20 @@
   <Modal open={showInvite} title={t.heading} onClose={() => showInvite = false}>
     <p>{t.intro}</p>
     {#if error}<Alert kind="error">{error}</Alert>{/if}
-    <form class="modal-form bo-stack bo-u-gap-3 bo-u-mt-4" onsubmit={invite}>
-      <label for="new-admin-email">{t.email}</label>
-      <input id="new-admin-email" type="email" bind:value={email} autocomplete="email" maxlength="254" required />
-      <span class="field-label">{t.role}</span>
+    <form class="modal-form bo-form bo-u-gap-3 bo-u-mt-4" onsubmit={invite}>
+      <label class="bo-label" for="new-admin-email">{t.email}</label>
+      <input class="bo-control" id="new-admin-email" type="email" bind:value={email} autocomplete="email" maxlength="254" required />
+      <span class="field-label bo-label">{t.role}</span>
       <Dropdown value={role} options={roleOptions} label={t.role}
         placeholder={t.chooseRole} onChange={(value) => { role = value; }}
         disabled={rolesLoading || availableRoles.length === 0 || busy} />
-      <small id="role-help">{t.roleHint}</small>
+      <small class="bo-field-hint" id="role-help">{t.roleHint}</small>
       {#if rolesError}<Alert kind="error">{rolesError}</Alert>{/if}
       {#if !rolesLoading && !rolesError && availableRoles.length === 0}
         <Alert kind="info">{t.noRoles}</Alert>
       {/if}
       {#if activeLanguages.length > 1}
-        <span class="field-label">{t.accountLanguage}</span>
+        <span class="field-label bo-label">{t.accountLanguage}</span>
         <Dropdown value={accountLanguage} options={languageOptions} label={t.accountLanguage}
           onChange={(value) => { accountLanguage = value; }} disabled={busy} />
       {/if}
@@ -386,8 +386,8 @@
     {#if editing}
       <p>{editing.email}</p>
       {#if error}<Alert kind="error">{error}</Alert>{/if}
-      <form class="modal-form bo-stack bo-u-gap-3 bo-u-mt-4" onsubmit={(event) => { event.preventDefault(); void updateAccount(); }}>
-        <span class="field-label">{t.role}</span>
+      <form class="modal-form bo-form bo-u-gap-3 bo-u-mt-4" onsubmit={(event) => { event.preventDefault(); void updateAccount(); }}>
+        <span class="field-label bo-label">{t.role}</span>
         <Dropdown value={newRole}
           options={roleIsSelectable(newRole, availableRoles) ? roleOptions : [
             { value: newRole, label: newRole },
@@ -395,12 +395,12 @@
           ]} label={t.role} onChange={(value) => { newRole = value; }}
           disabled={rolesLoading || busy} />
         {#if activeLanguages.length > 1}
-          <span class="field-label">{t.accountLanguage}</span>
+          <span class="field-label bo-label">{t.accountLanguage}</span>
           <Dropdown value={editLanguage} options={languageOptions} label={t.accountLanguage}
             onChange={(value) => { editLanguage = value; }} disabled={busy} />
         {/if}
         {#if languagesError}<Alert kind="error">{languagesError}</Alert>{/if}
-        <span class="field-label">{t.state}</span>
+        <span class="field-label bo-label">{t.state}</span>
         <Dropdown value={newEnabled ? '1' : '0'}
           options={[{ value: '1', label: t.active }, { value: '0', label: t.disabled }]}
           label={t.state} onChange={(value) => { newEnabled = value === '1'; }}
@@ -423,10 +423,6 @@
     background: transparent; font: inherit; cursor: pointer; color: var(--bo-muted); }
   .tabs button[aria-selected="true"] { border-bottom-color: var(--bo-primary); color: var(--bo-text); font-weight: var(--bo-font-weight-bold); }
   .tabs button:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: calc(-1 * var(--bo-focus-offset)); }
-  .modal-form label, .field-label { font-weight: var(--bo-font-weight-action); }
   .field-label { display: block; }
-  .modal-form input { width: 100%; padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
-  .modal-form input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
-  .modal-form small { color: var(--bo-muted); }
   .modal-actions { justify-content: flex-end; }
 </style>

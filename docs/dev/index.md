@@ -416,3 +416,9 @@ Native French and English copy follows the requested normalized language, with E
 FR : Les listes Admins, les cartes du profil et le lecteur de documentation utilisent panneaux et classes de composition natifs. Les onglets, les dimensions du lecteur et sa grille responsive restent spécifiques. Les champs du profil adoptent les jetons de saisie et focus. Le test navigateur vérifie la géométrie native et conserve les assertions responsive. Aucun changement d'API, d'autorisations ni de libellés. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
 
 EN: Admins lists, profile cards and documentation viewer use native panels and composition classes. Tabs, reader dimensions and responsive grid remain specific. Profile fields use native input and focus tokens. The browser test checks native geometry and retains responsive assertions. No API, permission or UI text changes. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.
+
+## Design System BO — formulaires / forms (29/12/2026)
+
+FR : Les formulaires de gestion et de profil administrateur utilisent `bo-form`, `bo-label`, `bo-control` et `bo-field-hint` ; les écrans de documentation et de vérification ne changent pas. Les styles génériques sont fournis par le BO `dev`. API, validation métier et traductions FR/EN inchangées.
+
+EN: Administrator management and profile forms use `bo-form`, `bo-label`, `bo-control` and `bo-field-hint`; documentation and verification screens are unchanged. The generic styles are supplied by the BO `dev` host. APIs, business validation and FR/EN dictionaries are unchanged.

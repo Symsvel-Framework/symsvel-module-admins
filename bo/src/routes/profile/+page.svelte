@@ -175,7 +175,7 @@
         <div><dt>{t.verification}</dt><dd>{profile.email_verified ? t.verified : t.unverified}</dd></div>
       </dl>
       {#if languages.length > 1}
-      <form class="bo-stack bo-u-gap-3" data-profile-language onsubmit={save}>
+      <form class="bo-form bo-u-gap-3" data-profile-language onsubmit={save}>
         <p class="field-label">{t.language}</p>
         <Dropdown value={selected} {options} label={t.language}
           disabled={saving || languages.length < 2} onChange={(value) => { selected = value; }} />
@@ -186,15 +186,15 @@
       {/if}
 
       <div class="profile-separator"></div>
-      <form class="bo-stack bo-u-gap-3" onsubmit={changeEmail}>
+      <form class="bo-form bo-u-gap-3" onsubmit={changeEmail}>
         <h2>{t.emailChangeTitle}</h2>
         {#if emailError}<Alert kind="error">{emailError}</Alert>{/if}
         {#if emailNotice}<Alert kind="success">{emailNotice}</Alert>{/if}
-        <label for="admin-email-new">{t.newEmail}</label>
-        <input id="admin-email-new" type="email" autocomplete="email" bind:value={newEmail}
+        <label class="bo-label" for="admin-email-new">{t.newEmail}</label>
+        <input class="bo-control" id="admin-email-new" type="email" autocomplete="email" bind:value={newEmail}
           required maxlength="254" disabled={emailBusy} />
-        <label for="admin-email-password">{t.emailCurrentPassword}</label>
-        <input id="admin-email-password" type="password" autocomplete="current-password"
+        <label class="bo-label" for="admin-email-password">{t.emailCurrentPassword}</label>
+        <input class="bo-control" id="admin-email-password" type="password" autocomplete="current-password"
           bind:value={emailPassword} required disabled={emailBusy} />
         <p class="profile-note">{t.emailChangeHelp}</p>
         <Button type="submit" variant="success" loading={emailBusy} disabled={emailBusy || !newEmail || !emailPassword}>
@@ -203,19 +203,19 @@
       </form>
     </section>
     <section class="profile-card bo-panel bo-stack bo-u-gap-5" data-profile-password>
-      <form class="bo-stack bo-u-gap-3" onsubmit={changePassword} autocomplete="off">
+      <form class="bo-form bo-u-gap-3" onsubmit={changePassword} autocomplete="off">
         <h2>{t.passwordTitle}</h2>
         {#if passwordError}<Alert kind="error">{passwordError}</Alert>{/if}
         {#if passwordNotice}<Alert kind="success">{passwordNotice}</Alert>{/if}
-        <label for="admin-password-current">{t.currentPassword}</label>
-        <input id="admin-password-current" type="password" autocomplete="current-password"
+        <label class="bo-label" for="admin-password-current">{t.currentPassword}</label>
+        <input class="bo-control" id="admin-password-current" type="password" autocomplete="current-password"
           bind:value={currentPassword} required disabled={passwordBusy} />
-        <label for="admin-password-next">{t.newPassword}</label>
-        <input id="admin-password-next" type="password" autocomplete="new-password"
+        <label class="bo-label" for="admin-password-next">{t.newPassword}</label>
+        <input class="bo-control" id="admin-password-next" type="password" autocomplete="new-password"
           bind:value={newPassword} required maxlength="1024" disabled={passwordBusy} />
         <PasswordFeedback password={newPassword} />
-        <label for="admin-password-confirm">{t.confirmPassword}</label>
-        <input id="admin-password-confirm" type="password" autocomplete="new-password"
+        <label class="bo-label" for="admin-password-confirm">{t.confirmPassword}</label>
+        <input class="bo-control" id="admin-password-confirm" type="password" autocomplete="new-password"
           bind:value={confirmPassword} required maxlength="1024" disabled={passwordBusy} />
         <Button type="submit" variant="success" loading={passwordBusy}
           disabled={passwordBusy || !currentPassword || !passwordPolicy.valid || newPassword === currentPassword || newPassword !== confirmPassword}>
@@ -238,9 +238,6 @@
   dt, .field-label { color: var(--bo-muted); font-weight: var(--bo-font-weight-action); }
   dd { margin: 0; overflow-wrap: anywhere; }
   form h2 { font-size: var(--bo-font-size-base); margin: 0 0 var(--bo-space-1); }
-  form label { font-weight: var(--bo-font-weight-action); }
-  form input { width: 100%; padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
-  form input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
   .profile-separator { border-top: 1px solid var(--bo-border); }
   .profile-note { margin: 0; font-size: var(--bo-font-size-account); }
 </style>
