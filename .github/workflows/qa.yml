@@ -77,6 +77,7 @@ jobs:
           mkdir -p assembled-bo/src/lib/modules/admins/routes/admins
           mkdir -p assembled-bo/src/routes/admins
           cp bo/src/lib/modules/admins/*.ts assembled-bo/src/lib/modules/admins/
+          cp bo/tests/design-system.test.ts assembled-bo/src/lib/modules/admins/design-system.test.ts
           cp bo/src/routes/admins/+page.svelte assembled-bo/src/lib/modules/admins/routes/admins/+page.svelte
           mkdir -p assembled-bo/src/lib/translations/admins assembled-bo/tests
           cp bo/src/lib/translations/*.ts assembled-bo/src/lib/translations/admins/

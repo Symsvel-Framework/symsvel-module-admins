@@ -84,8 +84,8 @@
 {/snippet}
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<section class="docs-page">
-  <header class="docs-head">
+<section class="docs-page bo-stack bo-u-gap-4">
+  <header class="docs-head bo-cluster bo-u-between bo-u-gap-5">
     <div><h1>{t.title}</h1><p>{t.intro}</p></div>
     <Button type="button" variant="secondary" onclick={load} disabled={loading}>{t.refresh}</Button>
   </header>
@@ -98,7 +98,7 @@
   {/if}
   {#if entries.length > 0}
     <div class="docs-layout">
-      <nav class="docs-menu" aria-label={t.select}>
+      <nav class="docs-menu bo-panel bo-stack bo-u-p-4 bo-u-gap-1" aria-label={t.select}>
         {#each ['admin', 'user', 'dev'] as scope (scope)}
           {#if entries.some((entry) => entry.scope === scope)}
             <h2>{scope === 'admin' ? t.admin : scope === 'user' ? t.user : t.dev}</h2>
@@ -113,7 +113,7 @@
           {/if}
         {/each}
       </nav>
-      <article class="docs-reader" aria-live="polite">
+      <article class="docs-reader bo-panel bo-u-p-4" aria-live="polite">
         {#if pageLoading}<p role="status">{t.pageLoading}</p>{/if}
         {#if content}
           {#each blocks as block, index (index)}
@@ -138,25 +138,23 @@
 </section>
 
 <style>
-  .docs-page { display: grid; gap: 18px; max-width: 1440px; margin: 0 auto; }
-  .docs-head { display: flex; gap: 20px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .docs-page { max-width: 1440px; margin: 0 auto; }
   .docs-head h1 { margin: 0; }
   .docs-head p { color: var(--bo-muted); }
-  .docs-layout { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); gap: 16px; }
-  .docs-menu, .docs-reader { background: var(--bo-surface); border: 1px solid var(--bo-border); border-radius: 12px; padding: 18px; min-width: 0; }
-  .docs-menu { display: flex; flex-direction: column; gap: 5px; max-height: 75vh; overflow: auto; }
-  .docs-menu h2 { font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; margin: 20px 5px 8px; color: var(--bo-muted); }
-  .docs-menu button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; border: 0; border-radius: 8px; background: transparent; color: var(--bo-text); font: inherit; padding: 10px; text-align: left; cursor: pointer; }
+  .docs-layout { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); gap: var(--bo-space-4); }
+  .docs-menu { max-height: 75vh; overflow: auto; }
+  .docs-menu h2 { font-size: var(--bo-font-size-xs); text-transform: uppercase; letter-spacing: .08em; margin: var(--bo-space-5) var(--bo-space-1) var(--bo-space-2); color: var(--bo-muted); }
+  .docs-menu button { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bo-space-0-75); border: 0; border-radius: var(--bo-radius-control); background: transparent; color: var(--bo-text); font: inherit; padding: var(--bo-space-3); text-align: left; cursor: pointer; }
   .docs-menu button:hover, .docs-menu button.active { background: var(--bo-surface-muted); }
   .docs-menu button.active { border-left: 3px solid var(--bo-primary); }
-  .docs-menu button:focus-visible { outline: 2px solid var(--bo-focus); outline-offset: 2px; }
-  .docs-menu small { color: var(--bo-muted); font-size: .75rem; }
+  .docs-menu button:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
+  .docs-menu small { color: var(--bo-muted); font-size: var(--bo-font-size-xs); }
   .docs-reader { max-height: 75vh; overflow: auto; overflow-wrap: anywhere; line-height: 1.7; }
-  .docs-reader :global(h2), .docs-reader :global(h3), .docs-reader :global(h4) { margin: 20px 0 10px; line-height: 1.3; }
+  .docs-reader :global(h2), .docs-reader :global(h3), .docs-reader :global(h4) { margin: var(--bo-space-5) 0 var(--bo-space-2-5); line-height: 1.3; }
   .docs-reader :global(h2:first-child) { margin-top: 0; }
-  .docs-reader :global(p) { margin: 8px 0 14px; }
-  .docs-reader :global(pre) { white-space: pre-wrap; background: var(--bo-surface-muted); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: .86rem; }
-  .docs-reader :global(blockquote) { border-left: 3px solid var(--bo-primary); padding-left: 14px; color: var(--bo-muted); margin: 14px 0; }
+  .docs-reader :global(p) { margin: var(--bo-space-2) 0 var(--bo-space-3-5); }
+  .docs-reader :global(pre) { white-space: pre-wrap; background: var(--bo-surface-muted); border-radius: var(--bo-radius-control); padding: var(--bo-space-3); overflow-x: auto; font-size: var(--bo-font-size-compact); }
+  .docs-reader :global(blockquote) { border-left: 3px solid var(--bo-primary); padding-left: var(--bo-space-3-5); color: var(--bo-muted); margin: var(--bo-space-3-5) 0; }
   .docs-reader :global(a) { color: var(--bo-primary); text-decoration: underline; }
   @media (max-width: 760px) { .docs-layout { grid-template-columns: 1fr; } .docs-menu { max-height: 280px; } .docs-reader { max-height: none; } }
 </style>

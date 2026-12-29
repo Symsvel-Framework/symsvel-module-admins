@@ -26,6 +26,11 @@ for (const multiple of [false, true]) {
     const password = page.locator('[data-profile-password]');
     await expect(details).toContainText('profile@example.test');
     await expect(password).toBeVisible();
+    await expect(details).toHaveCSS('border-radius', '6px');
+    await expect(password).toHaveCSS('border-radius', '6px');
+    await expect(password.locator('input').first()).toHaveCSS('min-height', '44px');
+    await expect(password.locator('input').first()).toHaveCSS('border-radius', '4px');
+    await expect(page.locator('.profile-grid')).toHaveCSS('gap', '20px');
     await expect(page.locator('[data-profile-language]')).toHaveCount(multiple ? 1 : 0);
     const left = await details.boundingBox();
     const right = await password.boundingBox();

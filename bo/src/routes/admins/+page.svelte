@@ -293,8 +293,8 @@
 </script>
 
 <svelte:head><title>{t.accounts} | {$brandName} BO</title></svelte:head>
-<div class="admins-page">
-  <header class="page-heading">
+<div class="admins-page bo-stack bo-u-gap-5">
+  <header class="page-heading bo-cluster bo-u-between bo-u-gap-3">
     <div><h1>{t.accounts}</h1><p>{t.intro}</p></div>
     <Button type="button" onclick={openInvite}>{t.heading}</Button>
   </header>
@@ -303,9 +303,9 @@
   {#if error && !showInvite && !editing}<Alert kind="error">{error}</Alert>{/if}
   {#if listError}<Alert kind="error">{listError}</Alert>{/if}
 
-  <section class="panel">
-    <div class="section-heading">
-      <div class="tabs" role="tablist" aria-label={t.accounts}>
+  <section class="panel bo-panel">
+    <div class="section-heading bo-cluster bo-u-between bo-u-gap-4 bo-u-mb-5">
+      <div class="tabs bo-cluster bo-u-gap-2" role="tablist" aria-label={t.accounts}>
         <button type="button" role="tab" id="admins-tab-accounts"
           aria-selected={activeTab === 'accounts'} aria-controls="admins-panel-accounts"
           tabindex={activeTab === 'accounts' ? 0 : -1} onclick={() => selectTab('accounts')}>
@@ -357,7 +357,7 @@
   <Modal open={showInvite} title={t.heading} onClose={() => showInvite = false}>
     <p>{t.intro}</p>
     {#if error}<Alert kind="error">{error}</Alert>{/if}
-    <form class="modal-form" onsubmit={invite}>
+    <form class="modal-form bo-stack bo-u-gap-3 bo-u-mt-4" onsubmit={invite}>
       <label for="new-admin-email">{t.email}</label>
       <input id="new-admin-email" type="email" bind:value={email} autocomplete="email" maxlength="254" required />
       <span class="field-label">{t.role}</span>
@@ -375,7 +375,7 @@
           onChange={(value) => { accountLanguage = value; }} disabled={busy} />
       {/if}
       {#if languagesError}<Alert kind="error">{languagesError}</Alert>{/if}
-      <div class="modal-actions">
+      <div class="modal-actions bo-cluster bo-u-gap-2 bo-u-mt-3">
         <Button type="button" variant="secondary" onclick={() => showInvite = false}>{t.cancel}</Button>
         <Button type="submit" variant="success" disabled={busy || rolesLoading || activeLanguages.length === 0 || (activeLanguages.length > 1 && !accountLanguage) || !roleIsSelectable(role, availableRoles)}>{busy ? t.sending : t.send}</Button>
       </div>
@@ -386,7 +386,7 @@
     {#if editing}
       <p>{editing.email}</p>
       {#if error}<Alert kind="error">{error}</Alert>{/if}
-      <form class="modal-form" onsubmit={(event) => { event.preventDefault(); void updateAccount(); }}>
+      <form class="modal-form bo-stack bo-u-gap-3 bo-u-mt-4" onsubmit={(event) => { event.preventDefault(); void updateAccount(); }}>
         <span class="field-label">{t.role}</span>
         <Dropdown value={newRole}
           options={roleIsSelectable(newRole, availableRoles) ? roleOptions : [
@@ -405,7 +405,7 @@
           options={[{ value: '1', label: t.active }, { value: '0', label: t.disabled }]}
           label={t.state} onChange={(value) => { newEnabled = value === '1'; }}
           disabled={busy} />
-        <div class="modal-actions">
+        <div class="modal-actions bo-cluster bo-u-gap-2 bo-u-mt-3">
           <Button type="button" variant="secondary" onclick={() => editing = null}>{t.cancel}</Button>
           <Button type="submit" variant="success" disabled={busy || activeLanguages.length === 0 || (activeLanguages.length > 1 && !editLanguage) || !newRole}>{t.save}</Button>
         </div>
@@ -415,22 +415,18 @@
 </div>
 
 <style>
-  .admins-page { max-width: 1200px; margin: auto; display: grid; gap: 20px; }
-  .page-heading, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .admins-page { max-width: 1200px; margin: auto; }
   .page-heading h1 { margin: 0; }
   .page-heading p { color: var(--bo-muted); }
-  .panel { background: var(--bo-surface); color: var(--bo-text); padding: 24px; border: 1px solid var(--bo-border); border-radius: 14px; min-width: 0; }
-  .section-heading { margin-bottom: 20px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--bo-border); }
-  .tabs button { padding: 12px; border: 0; border-bottom: 3px solid transparent;
+  .tabs { border-bottom: 1px solid var(--bo-border); }
+  .tabs button { padding: var(--bo-space-3); border: 0; border-bottom: 3px solid transparent;
     background: transparent; font: inherit; cursor: pointer; color: var(--bo-muted); }
-  .tabs button[aria-selected="true"] { border-bottom-color: var(--bo-primary); color: var(--bo-text); font-weight: 700; }
-  .tabs button:focus-visible { outline: 2px solid var(--bo-primary); outline-offset: -2px; }
-  .modal-form { display: grid; gap: 10px; margin-top: 15px; }
-  .modal-form label, .field-label { font-weight: 650; }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--bo-primary); color: var(--bo-text); font-weight: var(--bo-font-weight-bold); }
+  .tabs button:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: calc(-1 * var(--bo-focus-offset)); }
+  .modal-form label, .field-label { font-weight: var(--bo-font-weight-action); }
   .field-label { display: block; }
-  .modal-form input { width: 100%; min-width: 0; padding: 11px; border: 1px solid var(--bo-border); border-radius: 8px; font: inherit; background: var(--bo-input); color: var(--bo-text); }
-  .modal-form input:focus-visible { outline: 2px solid var(--bo-focus); outline-offset: 2px; }
+  .modal-form input { width: 100%; padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
+  .modal-form input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
   .modal-form small { color: var(--bo-muted); }
-  .modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .modal-actions { justify-content: flex-end; }
 </style>
